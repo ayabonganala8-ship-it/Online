@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Hello, World!</title>
+</head>
+<body>
+  <h1>
+    Hello, World!
+  </h1>
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Group Online</title>
+<style>
+body{margin:0;font-family:Arial;background:#0b141a;color:#fff}
+header{background:#075e54;padding:20px;text-align:center}
+.box{max-width:500px;margin:auto;padding:15px}
+input,button{width:100%;padding:14px;border:none;border-radius:12px;font-size:16px;margin-bottom:10px;box-sizing:border-box}
+button{background:#25d366;font-weight:bold;cursor:pointer}
+.person{background:#1f2c34;padding:14px;border-radius:14px;margin-top:10px;display:flex;gap:12px;align-items:center}
+.avatar{width:48px;height:48px;border-radius:50%;background:#075e54;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:20px}
+small{color:#25d366}
+</style>
+</head>
+<body>
+<header><h2>👥 Group Online</h2><p id="count">0 online now</p></header>
+
+<div class="box">
+  <div id="joinBox">
+    <input id="name" placeholder="Type your name">
+    <button onclick="join()">🟢 Join as Online</button>
+  </div>
+  <button onclick="window.open('https://chat.whatsapp.com/HN6E56x0UaGFVq4uZREmH3','_blank')" style="background:#fff">Open WhatsApp Group</button>
+  <div id="list"></div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+// PASTE YOURS HERE
+const firebaseConfig = {
+  apiKey: "PASTE YOURS HERE",
+  authDomain: "PASTE YOURS HERE",
+  databaseURL: "PASTE YOURS HERE",
+  projectId: "PASTE YOURS HERE",
+  appId: "PASTE YOURS HERE"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+let myRef = null;
+
+function join(){
+  const name = document.getElementById("name").value.trim();
+  if(!name) return alert("Type your name");
+
+  myRef = db.ref("online").push();
+  myRef.set
